@@ -1,0 +1,69 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 56px;
+
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  z-index: 1000;
+}
+
+
+
+/* LOGO */
+.logo {
+  font-size: 18px;
+  font-weight: 400;
+  color: #000;
+
+  position: absolute;   
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* RIGHT */
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #757575;
+
+  mat-icon {
+    font-size: 22px;
+  }
+}
+
+.profile img {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+}
+
+/* 💻 DESKTOP */
+@media (min-width: 769px) {
+  .logo {
+    position: static;
+    transform: none;
+    margin-left: 12px;
+  }
+
+
+}

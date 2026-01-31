@@ -1,0 +1,18 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+body {
+  margin: 0;
+  font-family: Roboto, sans-serif;
+  background: v.$bg;
+}
+
+.app-wrapper {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  height: 100vh;
+
+  @include m.mobile {
+    grid-template-columns: 1fr;
+  }
+}

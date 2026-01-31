@@ -1,0 +1,307 @@
+/* ================= ROOT ================= */
+.dashboard-wrapper {
+  padding: clamp(12px, 2vw, 20px);
+  background: #f0f1f1;
+  min-height: 100vh;
+}
+
+/* ================= HEADER ================= */
+.dashboard-header {
+ display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;          
+  margin: 12px 16px;           
+  border-radius: 10px;        
+
+}
+
+/* LEFT */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .task-count {
+    font-size: 13px;
+    color: #1976d2;
+    font-weight: 500;
+  }
+}
+
+/* RIGHT */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* SEARCH */
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cfcfcf;
+  border-radius: 4px;
+  padding: 0 6px;
+  height: 36px;
+  background-color: #e5e7eb;
+
+  input {
+    border: none;
+    outline: none;
+    padding: 0 8px;
+    width: 300px;
+    font-size: 14px;
+  }
+}
+
+/* ICON BUTTON */
+.icon-btn {
+  height: 36px;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  mat-icon {
+    font-size: 20px;
+  }
+
+
+}
+
+/* ADD BUTTON */
+.add-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid #cfcfcf;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+
+  &:hover {
+    background: #f5f5f5;
+  }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .dashboard-header {
+    
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-right {
+    display: none;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+}
+
+/* ================= GRID ================= */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .main-grid {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ================= PANELS ================= */
+.left-panel,
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* ================= CARD ================= */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  width: 100%;
+}
+
+/* ================= CARD HEADER ================= */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+}
+
+/* ================= BUTTON ================= */
+.day-btn {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+/* ================= TABLE ================= */
+.table-card {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.table-wrapper {
+  flex: 1;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #f8fafc;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 2;
+}
+
+tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+
+  &:hover {
+    background: #f9fafb;
+  }
+}
+
+/* ================= PAGINATOR ================= */
+.mat-paginator {
+  position: sticky;
+  bottom: 0;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  z-index: 3;
+}
+
+/* ================= STATUS ================= */
+.status.completed {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.status.pending {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.status.wip {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+.status.rescheduled {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+/* ================= CHART ================= */
+.chart-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 260px;
+}
+
+.chart-box.small {
+  aspect-ratio: 4 / 3;
+}
+
+/* ================= LEGEND ================= */
+.status-legend-bar {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+}
+
+.open i {
+  background: #ef4444;
+}
+
+.closed i {
+  background: #d1d5db;
+}
+
+/* ================= FOOTER ================= */
+.card-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
+  .card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  th,
+  td {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+  .day-btn {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}

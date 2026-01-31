@@ -1,0 +1,132 @@
+<div class="dashboard-wrapper">
+
+  <div class="dashboard-header">
+    <div class="header-left">
+      <h2>Tasks</h2>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="Search..." />
+        <button class="icon-btn">
+          <mat-icon>search</mat-icon>
+        </button>
+      </div>
+
+      <button class="icon-btn">
+        <mat-icon>filter_list</mat-icon>
+      </button>
+
+      <button class="icon-btn">
+        <mat-icon>download</mat-icon>
+      </button>
+
+      <button class="add-btn">Add</button>
+    </div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="left-panel">
+
+      <!-- DONUT -->
+      <mat-card class="card">
+        <h3>Status Overview</h3>
+        <div class="chart-box">
+          <canvas baseChart [type]="donutType" [data]="donutData" [options]="donutOptions"></canvas>
+        </div>
+      </mat-card>
+
+      <!-- BAR -->
+      <mat-card class="card task-status-card">
+
+        <div class="card-header">
+          <h3>Tasks Status</h3>
+          <button class="day-btn">Day ⌄</button>
+        </div>
+
+        <!-- LEGEND -->
+        <div class="status-legend-bar">
+          <span class="open"><i></i> Open</span>
+          <span class="closed"><i></i> Closed</span>
+        </div>
+
+        <!-- BAR CHART -->
+        <div class="chart-box small bar-custom">
+          <canvas baseChart [type]="'bar'" [data]="taskBarData" [options]="taskBarOptions">
+          </canvas>
+        </div>
+
+        <div class="card-footer">
+          <span class="arrow">‹</span>
+          <span class="date">06-06-2024</span>
+          <span class="arrow">›</span>
+        </div>
+
+      </mat-card>
+    </div>
+
+    <div class="right-panel">
+      <mat-card class="card table-card">
+
+        <table mat-table [dataSource]="pagedData" class="full-table">
+
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>Task ID</th>
+            <td mat-cell *matCellDef="let t">{{ t.id }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="customerName">
+            <th mat-header-cell *matHeaderCellDef>Customer Name</th>
+            <td mat-cell *matCellDef="let t">{{ t.customerName }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="gender">
+            <th mat-header-cell *matHeaderCellDef>Gender</th>
+            <td mat-cell *matCellDef="let t">{{ t.gender }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="mobileNo">
+            <th mat-header-cell *matHeaderCellDef>Mobile No</th>
+            <td mat-cell *matCellDef="let t">{{ t.mobileNo }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="emailId">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let t">{{ t.emailId }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="language">
+            <th mat-header-cell *matHeaderCellDef>Language</th>
+            <td mat-cell *matCellDef="let t">{{ t.language }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="preferredTime">
+            <th mat-header-cell *matHeaderCellDef>Preferred Time</th>
+            <td mat-cell *matCellDef="let t">{{ t.preferredTime }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let t">
+              <span class="status" [ngClass]="t.status.toLowerCase()">{{ t.status }}</span>
+            </td>
+          </ng-container>
+
+          <!-- HEADER & ROWS -->
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        </table>
+        <mat-paginator [length]="filteredData.length" [pageSize]="pageSize" [pageSizeOptions]="[5,10,20]"
+          (page)="onPageChange($event)">
+        </mat-paginator>
+
+      </mat-card>
+    </div>
+
+  </div>
+</div>

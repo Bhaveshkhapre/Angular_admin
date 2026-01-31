@@ -1,0 +1,83 @@
+/* Toggle button */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1300;   
+  color: #616161;
+}
+
+.menu-toggle mat-icon {
+  font-size: 28px;
+}
+
+/* Sidebar desktop */
+.sidebar {
+  width: 60px;
+  background: #ffffff;
+  border-right: 1px solid #e0e0e0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  height: calc(100vh - 56px);
+  margin-top: 56px;
+  overflow-y: auto;
+}
+
+/* Icons */
+.icon-wrapper {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #bdbdbd;
+  cursor: pointer;
+}
+
+.icon-wrapper mat-icon {
+  font-size: 26px;
+  width: 26px;
+  height: 26px;
+  line-height: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-wrapper.active {
+  color: #262424;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 56px;             
+    left: -60px;          
+    margin-top: 0;        
+    height: calc(100vh - 56px);
+
+    transition: left 0.25s ease;
+    z-index: 1200;
+  }
+
+  .sidebar.open {
+    left: 0;                
+  }
+}
